@@ -955,7 +955,7 @@ p {
 .mobile-menu.active .mobile-nav-link:nth-child(4) { transition-delay: 140ms; }
 .mobile-menu.active .mobile-nav-link:nth-child(5) { transition-delay: 175ms; }
 .mobile-menu.active .mobile-nav-link:nth-child(6) { transition-delay: 210ms; }
-}
+
 
 .mobile-nav-link:hover,
 .mobile-nav-link.active {

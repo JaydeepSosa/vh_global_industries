@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 160" role="img" aria-labelledby="title">
+  <title id="title">VHL Chemical Industries</title>
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="0.9" y2="1">
+      <stop stop-color="#123f86"/>
+      <stop offset="1" stop-color="#09295e"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ff9b16"/>
+      <stop offset="1" stop-color="#f05a18"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(6 8)">
+    <path d="M60 7h44v12h-5v24l39 66c8 14-1 31-17 31H43c-16 0-25-17-17-31l39-66V19h-5z" fill="none" stroke="url(#navy)" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M43 108c13-5 19-18 33-15 12 3 16 11 27 8 12-3 19-10 29-8l10 17c3 5 0 10-6 10H44c-6 0-9-5-6-10z" fill="url(#orange)"/>
+    <path d="M77 72V47m0 0c17-10 26-25 45-27" fill="none" stroke="url(#orange)" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="124" cy="18" r="7" fill="url(#orange)"/>
+    <circle cx="135" cy="8" r="4" fill="url(#orange)"/>
+    <circle cx="115" cy="5" r="4" fill="url(#orange)"/>
+  </g>
+  <text x="169" y="102" fill="url(#navy)" font-family="Arial, Helvetica, sans-serif" font-size="92" font-weight="800" letter-spacing="-5">VHL</text>
+  <path d="M380 46v72" stroke="#e7edf5" stroke-width="3"/>
+  <text x="401" y="76" fill="#123f86" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="1.1">CHEMICAL</text>
+  <text x="401" y="109" fill="#f2741b" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" letter-spacing="1.1">INDUSTRIES</text>
+  <path d="M401 126h202" stroke="#f2741b" stroke-width="3" stroke-linecap="round"/>
+</svg>
