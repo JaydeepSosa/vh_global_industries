@@ -13,7 +13,7 @@
   <meta name="twitter:title" content="VHL Global Industries | Industrial &amp; Specialty Chemicals Trader, Ahmedabad" />
   <meta name="twitter:description" content="VHL Global Industries trades high-quality industrial, specialty and agro chemicals, supplying businesses across India from Ahmedabad, Gujarat." />
   <meta name="twitter:image" content="images/hero-bg.jpg" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='18' fill='%23203a5c'/><path d='M4 20a16 16 0 0 0 32 0c-6 4-14 5-22 1-4-2-7-2-10-1Z' fill='%233b82f6'/></svg>" type="image/svg+xml" />
+  <link rel="icon" href="images/vhl-favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
@@ -25,8 +25,8 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <!-- Logo -->
-      <a href="#home" class="logo-link" aria-label="VHL Chemical Industries home">
-        <img src="images/vhl-chemical-industries-logo.svg" class="logo-image" alt="VHL Chemical Industries" width="660" height="160" />
+      <a href="#home" class="logo-link" aria-label="VHL Global Industries home">
+        <img src="images/vhl-global-industries-logo.svg" class="logo-image" alt="VHL Global Industries" width="430" height="96" />
       </a>
 
       <!-- Desktop Navigation -->
@@ -94,8 +94,8 @@
   <div class="mobile-menu-overlay" aria-hidden="true"></div>
   <div class="mobile-menu" role="dialog" aria-label="Mobile navigation">
     <div class="mobile-menu-header">
-      <a href="#home" class="logo-link" aria-label="VHL Chemical Industries home">
-        <img src="images/vhl-chemical-industries-logo.svg" class="logo-image" alt="VHL Chemical Industries" width="660" height="160" />
+      <a href="#home" class="logo-link" aria-label="VHL Global Industries home">
+        <img src="images/vhl-global-industries-logo.svg" class="logo-image" alt="VHL Global Industries" width="430" height="96" />
       </a>
       <button class="mobile-menu-close" aria-label="Close menu">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
@@ -126,9 +126,9 @@
 
     <!-- ===== HERO SECTION ===== -->
     <section id="home" class="hero-section">
-      <img src="images/hero-bg.jpg"
-           alt="Chemistry flasks with blue, green and amber liquids in an industrial laboratory"
-           class="hero-bg" width="1920" height="768" />
+      <img src="images/hero-bg.jpg?v=2"
+           alt="Textile chemistry laboratory flasks with blue, teal, amber and white chemical emulsions alongside dyed fabrics"
+           class="hero-bg" width="1344" height="756" />
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container hero-content">
         <div class="hero-text">
@@ -201,7 +201,7 @@
         <div class="prod-search-wrapper">
           <div class="prod-search-box">
             <svg class="prod-search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" id="prod-search-input" class="prod-search-input" placeholder="Search 105+ products by name, category, or price (e.g. Khadi, Binder, Silicone, Enzyme)..." autocomplete="off" aria-label="Search products" />
+            <input type="text" id="prod-search-input" class="prod-search-input" placeholder="Search 105+ products by name, category, form, or application (e.g. Khadi, Binder, Silicone, Powder)..." autocomplete="off" aria-label="Search products" />
             <button type="button" id="prod-search-clear" class="prod-search-clear" aria-label="Clear search" style="display:none;">&times;</button>
           </div>
           <div id="prod-search-stats" class="prod-search-stats" style="display:none;"></div>
@@ -213,37 +213,95 @@
         <!-- ── Category Tab Bar (desktop) ── -->
         <div class="prod-tabs" id="prod-tabs" role="tablist"></div>
 
-        <!-- ── Product Cards Panel ── -->
+        <!-- ── Product Catalogue Panel (Comet Chemicals B2B Layout) ── -->
         <div id="prod-panel" class="prod-panel" style="display:none;" aria-live="polite">
 
-          <!-- Panel toolbar -->
-          <div class="prod-panel-toolbar">
-            <button id="prod-back-btn" class="prod-back-btn" type="button">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-              All Categories
-            </button>
-            <div class="prod-panel-info">
-              <h3 id="prod-panel-title" class="prod-panel-title"></h3>
-              <p id="prod-panel-desc" class="prod-panel-desc"></p>
-            </div>
-            <div class="prod-panel-actions">
-              <span id="prod-panel-count" class="prod-panel-badge"></span>
-              <button id="prod-pdf-btn" class="prod-btn-pdf">
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
-                Download PDF
+          <!-- Breadcrumb & Top Bar -->
+          <div class="prod-breadcrumb-bar">
+            <div class="prod-breadcrumb">
+              <button id="prod-back-btn" class="prod-back-btn" type="button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                All Categories
               </button>
-              <button id="prod-enquire-btn" class="prod-btn-enquire">
+              <span class="prod-bc-sep" aria-hidden="true">&raquo;</span>
+              <span id="prod-bc-current" class="prod-bc-current"></span>
+            </div>
+            <div class="prod-top-actions">
+              <span id="prod-panel-count" class="prod-panel-badge"></span>
+              <a href="tel:+918758599805" class="prod-btn-call">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+                Call +91 87585 99805
+              </a>
+              <button id="prod-enquire-btn" class="prod-btn-enquire" type="button">
                 Enquire Now
-                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </button>
             </div>
           </div>
 
-          <!-- Product cards grid -->
-          <div id="prod-cards-grid" class="prod-cards-grid"></div>
+          <!-- Two-Column Layout: Sticky Category Sidebar + Horizontal Product Rows -->
+          <div class="prod-catalog-layout">
+            <!-- Mobile Category Drawer Toggle -->
+            <button type="button" class="prod-mobile-cat-toggle" id="prod-mobile-cat-toggle" aria-expanded="false" aria-controls="prod-sidebar">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              <span id="prod-mobile-cat-label">Browse Categories (16)</span>
+              <svg class="prod-mobile-cat-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <aside class="prod-sidebar" id="prod-sidebar" aria-label="Product categories">
+              <div class="prod-sidebar-header">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                Our Products
+              </div>
+              <div class="prod-sidebar-search">
+                <input type="text" id="prod-sidebar-search-input" class="prod-sidebar-search-input" placeholder="Search products..." autocomplete="off" aria-label="Filter products in sidebar" />
+              </div>
+              <nav class="prod-sidebar-list" id="prod-sidebar-list"></nav>
+            </aside>
+
+            <div class="prod-main-col">
+              <div class="prod-panel-header-box">
+                <h3 id="prod-panel-title" class="prod-panel-title"></h3>
+                <p id="prod-panel-desc" class="prod-panel-desc"></p>
+              </div>
+              <!-- Stacked horizontal product rows -->
+              <div id="prod-cards-grid" class="prod-list-stack"></div>
+            </div>
+          </div>
 
         </div>
         <!-- ── End Product Panel ── -->
+
+        <!-- ── Full-Screen Quick-View Image Lightbox ── -->
+        <div id="vhl-quickview" class="vhl-qv-overlay" role="dialog" aria-modal="true" aria-labelledby="vhl-qv-title" hidden>
+          <div class="vhl-qv-dialog">
+            <button type="button" id="vhl-qv-close" class="vhl-qv-close" aria-label="Close product preview">&times;</button>
+            <div class="vhl-qv-media">
+              <img id="vhl-qv-img" src="" alt="" />
+            </div>
+            <div class="vhl-qv-body">
+              <span id="vhl-qv-cat" class="vhl-qv-cat"></span>
+              <h3 id="vhl-qv-title" class="vhl-qv-title"></h3>
+              <table class="vhl-spec-table vhl-qv-table" id="vhl-qv-specs"></table>
+              <p id="vhl-qv-desc" class="vhl-qv-desc"></p>
+              <div class="vhl-qv-seller">
+                <span class="vhl-qv-seller-name">Sold By — VHL Global Industries</span>
+                <span class="vhl-qv-seller-loc">Ahmedabad, Gujarat, India · +91 87585 99805</span>
+              </div>
+              <div class="vhl-qv-actions">
+                <a href="tel:+918758599805" class="prod-btn-call vhl-qv-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+                  Call +91 87585 99805
+                </a>
+                <button type="button" id="vhl-qv-enquire" class="prod-btn-interested vhl-qv-btn">
+                  Yes! I am Interested
+                </button>
+                <a id="vhl-qv-wa" href="https://wa.me/918758599805" target="_blank" rel="noopener noreferrer" class="prod-btn-wa vhl-qv-btn">
+                  WhatsApp Enquiry
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
 
       </div>
     </section>
@@ -499,8 +557,8 @@
     <div class="container footer-grid">
       <!-- Brand -->
       <div class="footer-brand">
-        <a href="#home" class="logo-link" aria-label="VHL Chemical Industries home">
-          <img src="images/vhl-chemical-industries-logo.svg" class="logo-image" alt="VHL Chemical Industries" width="660" height="160" />
+        <a href="#home" class="logo-link" aria-label="VHL Global Industries home">
+          <img src="images/vhl-global-industries-logo-light.svg" class="logo-image" alt="VHL Global Industries" width="430" height="96" />
         </a>
         <p class="footer-desc">Domestic trading of industrial, specialty and agro chemicals, serving businesses across India.</p>
         <div class="social-links">
@@ -562,6 +620,10 @@
 
   <!-- ===== MOBILE ENQUIRY BAR (visible when a product category is open) ===== -->
   <div id="mobile-enquire-bar" class="mobile-enquire-bar">
+    <a href="tel:+918758599805" class="mobile-call-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+      Call Now
+    </a>
     <button id="mobile-enquire-btn" class="mobile-enquire-btn" type="button">
       Enquire Now
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -569,7 +631,7 @@
   </div>
 
   <script src="js/main.js"></script>
-  <!-- Product catalogue data & modal with PDF download -->
+  <!-- Product catalogue data & Comet-style catalogue view -->
   <script src="js/products-data.js"></script>
   <script src="js/product-modal.js"></script>
 </body>

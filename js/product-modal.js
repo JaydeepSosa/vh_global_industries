@@ -1,37 +1,102 @@
 /**
- * VHL Global Industries — Product Catalogue & Modal System
- * - Dynamic Category Cards and Desktop Tabs from VHL_PRODUCTS
- * - Instant Live Search across 105+ products by name, category, price, applications
- * - Product cards with Name, Price/Unit, Packaging, Short Description, Applications & Quick Enquiry
- * - Branded PDF generation with complete price list and descriptions
+ * VHL Global Industries — B2B Product Catalogue (Comet Chemicals Layout)
+ * - Category cards overview + two-column view with sticky category accordion sidebar
+ * - Horizontal product rows with HD photo (click-to-zoom Quick-View), Product Details table,
+ *   technical description, and direct Call (+91 87585 99805), WhatsApp & Enquiry actions
+ * - No pricing and no Download PDF button
  */
 
 (function () {
   'use strict';
 
+  const PHONE_DISPLAY = '+91 87585 99805';
+  const PHONE_TEL = '+918758599805';
+  const WA_NUMBER = '918758599805';
+
   // ── DOM References ──
-  const tabsContainer = document.getElementById('prod-tabs');
-  const panel         = document.getElementById('prod-panel');
-  const panelTitle    = document.getElementById('prod-panel-title');
-  const panelDesc     = document.getElementById('prod-panel-desc');
-  const panelCount    = document.getElementById('prod-panel-count');
-  const cardsGrid     = document.getElementById('prod-cards-grid');
-  const catCardsGrid  = document.getElementById('cat-cards-grid');
-  const productsSec   = document.getElementById('products');
-  const backBtn       = document.getElementById('prod-back-btn');
-  const mobileEnquireBtn = document.getElementById('mobile-enquire-btn');
-  const pdfBtn        = document.getElementById('prod-pdf-btn');
-  const enquireBtn    = document.getElementById('prod-enquire-btn');
-  const searchInput   = document.getElementById('prod-search-input');
-  const searchClear   = document.getElementById('prod-search-clear');
-  const searchStats   = document.getElementById('prod-search-stats');
-  const trendingTrack = document.getElementById('trending-products-track');
+  const tabsContainer       = document.getElementById('prod-tabs');
+  const panel               = document.getElementById('prod-panel');
+  const panelTitle          = document.getElementById('prod-panel-title');
+  const panelDesc           = document.getElementById('prod-panel-desc');
+  const panelCount          = document.getElementById('prod-panel-count');
+  const bcCurrent           = document.getElementById('prod-bc-current');
+  const cardsGrid           = document.getElementById('prod-cards-grid');
+  const catCardsGrid        = document.getElementById('cat-cards-grid');
+  const sidebarList         = document.getElementById('prod-sidebar-list');
+  const sidebarEl           = document.getElementById('prod-sidebar');
+  const mobileCatToggle     = document.getElementById('prod-mobile-cat-toggle');
+  const mobileCatLabel      = document.getElementById('prod-mobile-cat-label');
+  const sidebarSearchInput  = document.getElementById('prod-sidebar-search-input');
+  const productsSec         = document.getElementById('products');
+  const backBtn             = document.getElementById('prod-back-btn');
+  const mobileEnquireBtn    = document.getElementById('mobile-enquire-btn');
+  const enquireBtn          = document.getElementById('prod-enquire-btn');
+  const searchInput         = document.getElementById('prod-search-input');
+  const searchClear         = document.getElementById('prod-search-clear');
+  const searchStats         = document.getElementById('prod-search-stats');
+  const trendingTrack       = document.getElementById('trending-products-track');
+
+  // Quick-View Modal Refs
+  const qvOverlay           = document.getElementById('vhl-quickview');
+  const qvClose             = document.getElementById('vhl-qv-close');
+  const qvImg               = document.getElementById('vhl-qv-img');
+  const qvCat               = document.getElementById('vhl-qv-cat');
+  const qvTitle             = document.getElementById('vhl-qv-title');
+  const qvSpecs             = document.getElementById('vhl-qv-specs');
+  const qvDesc              = document.getElementById('vhl-qv-desc');
+  const qvEnquire           = document.getElementById('vhl-qv-enquire');
+  const qvWa                = document.getElementById('vhl-qv-wa');
 
   let currentCategory = '';
   let isSearchActive = false;
+  let lastRenderedItems = [];
   const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
 
   if (!panel || typeof VHL_PRODUCTS === 'undefined') return;
+
+  const PHONE_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>`;
+  const MAIL_ICON  = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`;
+  const WA_ICON    = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>`;
+  const ZOOM_ICON  = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>`;
+
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function slugify(str) {
+    return 'prod-' + String(str || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64);
+  }
+
+  function buildWaUrl(productName, category) {
+    const text = `Hello VHL Global Industries, I am interested in *${productName}* (${category}). Please share technical details, packaging options, availability, and MOQ.`;
+    return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+  }
+
+  function buildSpecRowsHtml(p, catName) {
+    const size = p.packSize || '';
+    const type = p.packType || p.packaging || 'Standard Industrial Pack';
+    const rows = [
+      ['Physical Form', p.form || 'Industrial Grade'],
+      ['Category', catName],
+      ['Packaging Type', type]
+    ];
+    if (size && size !== 'On Request') {
+      rows.push(['Packaging Size', size]);
+    }
+    rows.push(['Usage / Application', p.uses || 'Textile Wet Processing']);
+    rows.push(['Brand', 'VHL Global Industries']);
+
+    return rows.map(([label, val]) => `
+      <tr>
+        <th>${esc(label)}</th>
+        <td>${esc(val)}</td>
+      </tr>
+    `).join('');
+  }
 
   const reduceCatalogMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const catalogRevealObserver = !reduceCatalogMotion && 'IntersectionObserver' in window
@@ -41,14 +106,14 @@
           entry.target.classList.add('is-visible');
           catalogRevealObserver.unobserve(entry.target);
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' })
+      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' })
     : null;
 
   function revealCatalogCards(container, selector) {
     if (!container) return;
     container.querySelectorAll(selector).forEach((card, index) => {
       card.classList.add('catalog-reveal');
-      card.style.setProperty('--catalog-reveal-delay', `${(index % 3) * 70}ms`);
+      card.style.setProperty('--catalog-reveal-delay', `${Math.min(index, 5) * 45}ms`);
       if (!catalogRevealObserver) {
         card.classList.add('is-visible');
       } else {
@@ -57,18 +122,29 @@
     });
   }
 
+  function syncPanelState() {
+    const panelShown = panel.style.display === 'block';
+    if (productsSec) productsSec.classList.toggle('panel-open', panelShown);
+    document.body.classList.toggle('products-open', panelShown && isMobile());
+  }
+  window.addEventListener('resize', syncPanelState);
+
+  // ══════════════════════════════════════════
+  // 1. TRENDING PRODUCTS CAROUSEL
+  // ══════════════════════════════════════════
   function buildTrendingProducts() {
     if (!trendingTrack) return;
     const featured = Object.entries(VHL_PRODUCTS)
       .map(([category, data]) => ({ category, product: data.products[0] }))
       .filter(item => item.product);
+
     const cardContent = ({ category, product }) => `
-        <span class="trending-product-category">${esc(category)}</span>
-        <span class="trending-product-name">${esc(product.name)}</span>
-        <span class="trending-product-bottom">
-          <span class="trending-product-price">${esc(product.price)}</span>
-          <span class="trending-product-link">Explore <span aria-hidden="true">→</span></span>
-        </span>
+      <span class="trending-product-category">${esc(category)}</span>
+      <span class="trending-product-name">${esc(product.name)}</span>
+      <span class="trending-product-bottom">
+        <span class="trending-product-meta">${esc(product.form || product.packType || 'Chemical')}</span>
+        <span class="trending-product-link">View Product <span aria-hidden="true">→</span></span>
+      </span>
     `;
     const accessibleCards = featured.map(item => `
       <button class="trending-product-card" type="button" data-category="${esc(item.category)}" aria-label="View ${esc(item.product.name)} in ${esc(item.category)}">
@@ -91,49 +167,26 @@
     });
   }
 
-  // Sync panel open class with products section
-  function syncPanelState() {
-    const panelShown = panel.style.display === 'block';
-    if (productsSec) productsSec.classList.toggle('panel-open', panelShown);
-    document.body.classList.toggle('products-open', panelShown && isMobile());
-  }
-  window.addEventListener('resize', syncPanelState);
-
   // ══════════════════════════════════════════
-  // 1. RENDER DESKTOP TABS DYNAMICALLY
+  // 2. DESKTOP TABS (data hook)
   // ══════════════════════════════════════════
   function buildDesktopTabs() {
     if (!tabsContainer) return;
     const categories = Object.keys(VHL_PRODUCTS);
-
     tabsContainer.innerHTML = categories.map(cat => {
       const data = VHL_PRODUCTS[cat];
-      const icon = data.icon || '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/></svg>';
       return `
         <button class="prod-tab" role="tab" data-category="${esc(cat)}" aria-selected="false">
-          ${icon}
+          ${data.icon || ''}
           ${esc(cat)}
           <span class="prod-tab-count">${data.products.length}</span>
         </button>
       `;
     }).join('');
-
-    // Attach click events
-    tabsContainer.querySelectorAll('.prod-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        const cat = tab.getAttribute('data-category');
-        if (!cat) return;
-        if (currentCategory === cat && panel.style.display !== 'none' && !isSearchActive) {
-          showAllCategories();
-          return;
-        }
-        openCategory(cat);
-      });
-    });
   }
 
   // ══════════════════════════════════════════
-  // 2. RENDER CATEGORY CARDS
+  // 3. CATEGORY OVERVIEW CARDS
   // ══════════════════════════════════════════
   function buildCategoryCards() {
     if (!catCardsGrid) return;
@@ -142,29 +195,34 @@
     catCardsGrid.innerHTML = categories.map(cat => {
       const data = VHL_PRODUCTS[cat];
       if (!data) return '';
-      const icon = data.icon || '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg>';
-      
+      const cover = data.products.find(p => p.image)?.image || '';
       const previews = data.products.slice(0, 3).map(p => `
         <li>
           <span class="preview-pname" title="${esc(p.name)}">${esc(p.name)}</span>
-          <span class="preview-price">${esc(p.price)}</span>
+          <span class="preview-form">${esc(p.form || 'Chemical')}</span>
         </li>
       `).join('');
 
       return `
         <div class="cat-card" role="button" tabindex="0" data-category="${esc(cat)}" aria-label="View ${esc(cat)} products">
+          ${cover ? `
+          <div class="cat-card-thumb">
+            <img src="${esc(cover)}" alt="${esc(cat)}" loading="lazy" decoding="async" />
+          </div>` : ''}
           <div class="cat-card-header">
-            <span class="cat-card-icon" aria-hidden="true">${icon}</span>
+            <span class="cat-card-icon" aria-hidden="true">${data.icon || ''}</span>
             <div>
               <h3 class="cat-card-title">${esc(cat)}</h3>
               <span class="cat-card-count">${data.products.length} Products</span>
             </div>
           </div>
           <ul class="cat-preview-list">${previews}</ul>
-          <button type="button" class="cat-view-btn">
-            View All ${data.products.length} Products
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </button>
+          <div class="cat-card-actions">
+            <button type="button" class="cat-view-btn">
+              View All ${data.products.length} Products
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
         </div>
       `;
     }).join('');
@@ -184,7 +242,189 @@
   }
 
   // ══════════════════════════════════════════
-  // 3. OPEN CATEGORY (DISPLAY PRODUCTS)
+  // 4. LEFT SIDEBAR ACCORDION (COMET STYLE)
+  // ══════════════════════════════════════════
+  function buildSidebar(activeCat) {
+    if (!sidebarList) return;
+    const categories = Object.keys(VHL_PRODUCTS);
+
+    sidebarList.innerHTML = categories.map(cat => {
+      const data = VHL_PRODUCTS[cat];
+      const isOpen = cat === activeCat && !isSearchActive;
+      const subLinks = isOpen
+        ? `<ul class="prod-sidebar-sub">
+            ${data.products.map(p => `
+              <li>
+                <a href="#${slugify(cat + '-' + p.name)}" class="prod-sidebar-sublink" data-target="${slugify(cat + '-' + p.name)}">${esc(p.name)}</a>
+              </li>
+            `).join('')}
+          </ul>`
+        : '';
+
+      return `
+        <div class="prod-sidebar-group ${isOpen ? 'is-active' : ''}">
+          <button type="button" class="prod-sidebar-cat" data-category="${esc(cat)}" aria-expanded="${isOpen ? 'true' : 'false'}">
+            <span class="prod-sidebar-cat-name">${esc(cat)}</span>
+            <span class="prod-sidebar-cat-count">${data.products.length}</span>
+          </button>
+          ${subLinks}
+        </div>
+      `;
+    }).join('');
+
+    sidebarList.querySelectorAll('.prod-sidebar-cat').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-category');
+        if (sidebarEl) sidebarEl.classList.remove('is-open');
+        if (mobileCatToggle) mobileCatToggle.setAttribute('aria-expanded', 'false');
+        if (cat) openCategory(cat);
+      });
+    });
+
+    sidebarList.querySelectorAll('.prod-sidebar-sublink').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        if (sidebarEl) sidebarEl.classList.remove('is-open');
+        if (mobileCatToggle) mobileCatToggle.setAttribute('aria-expanded', 'false');
+        const id = link.getAttribute('data-target');
+        const target = id ? document.getElementById(id) : null;
+        if (target) {
+          const top = window.pageYOffset + target.getBoundingClientRect().top - 78;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          target.classList.remove('is-highlighted');
+          void target.offsetWidth;
+          target.classList.add('is-highlighted');
+        }
+      });
+    });
+  }
+
+  // ══════════════════════════════════════════
+  // 5. HORIZONTAL PRODUCT ROW (COMET STYLE)
+  // ══════════════════════════════════════════
+  function renderProductRow(p, index, catName, showCategoryBadge = false) {
+    const rowId = slugify(catName + '-' + p.name);
+    const imgSrc = p.image || 'images/products/chemical-drums-bulk.jpg';
+    const waUrl = buildWaUrl(p.name, catName);
+    const catPill = showCategoryBadge
+      ? `<span class="prod-row-cat-pill">${esc(catName)}</span>`
+      : '';
+
+    return `
+      <article class="prod-row-card" id="${rowId}" data-item-index="${index}">
+        <div class="prod-row-head">
+          <div class="prod-row-title-wrap">
+            <h4 class="prod-row-title">${esc(p.name)}</h4>
+            <div class="prod-row-pills">
+              <span class="prod-row-form-pill">${esc(p.form || 'Industrial Grade')}</span>
+              ${catPill}
+            </div>
+          </div>
+          <a href="tel:${PHONE_TEL}" class="prod-row-callback-btn" aria-label="Call ${PHONE_DISPLAY} about ${esc(p.name)}">
+            ${PHONE_ICON}
+            <span>Call ${PHONE_DISPLAY}</span>
+          </a>
+        </div>
+
+        <div class="prod-row-grid">
+          <!-- Left Photo Column -->
+          <div class="prod-row-media">
+            <button type="button" class="prod-row-img-btn" data-qv-index="${index}" aria-label="Zoom image of ${esc(p.name)}">
+              <img src="${esc(imgSrc)}" alt="${esc(p.name)}" loading="lazy" decoding="async" />
+              <span class="prod-row-zoom-hint">${ZOOM_ICON} Zoom</span>
+            </button>
+            <button type="button" class="prod-row-quote-btn prod-card-enquire-btn" data-product="${esc(p.name)}" data-category="${esc(catName)}">
+              ${MAIL_ICON}
+              Get Best Quote
+            </button>
+          </div>
+
+          <!-- Right Details & Spec Table Column -->
+          <div class="prod-row-details">
+            <div class="prod-row-spec-heading">Product Details:</div>
+            <table class="vhl-spec-table">
+              <tbody>
+                ${buildSpecRowsHtml(p, catName)}
+              </tbody>
+            </table>
+
+            <p class="prod-row-desc">${esc(p.description)}</p>
+
+            <div class="prod-row-actions">
+              <button type="button" class="prod-btn-interested prod-card-enquire-btn" data-product="${esc(p.name)}" data-category="${esc(catName)}">
+                Yes! I am Interested
+              </button>
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="prod-btn-wa">
+                ${WA_ICON}
+                WhatsApp
+              </a>
+              <a href="tel:${PHONE_TEL}" class="prod-btn-call-outline">
+                ${PHONE_ICON}
+                ${PHONE_DISPLAY}
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function attachRowHandlers() {
+    cardsGrid.querySelectorAll('.prod-card-enquire-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        triggerProductEnquiry(btn.getAttribute('data-product'), btn.getAttribute('data-category'));
+      });
+    });
+
+    cardsGrid.querySelectorAll('[data-qv-index]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-qv-index'));
+        const item = lastRenderedItems[idx];
+        if (item) openQuickView(item.product, item.category);
+      });
+    });
+  }
+
+  // ══════════════════════════════════════════
+  // 6. FULL-SCREEN QUICK-VIEW LIGHTBOX
+  // ══════════════════════════════════════════
+  function openQuickView(product, category) {
+    if (!qvOverlay) return;
+    qvImg.src = product.image || 'images/products/chemical-drums-bulk.jpg';
+    qvImg.alt = product.name;
+    qvCat.textContent = category;
+    qvTitle.textContent = product.name;
+    qvSpecs.innerHTML = `<tbody>${buildSpecRowsHtml(product, category)}</tbody>`;
+    qvDesc.textContent = product.description || '';
+    qvWa.href = buildWaUrl(product.name, category);
+    qvEnquire.onclick = () => {
+      closeQuickView();
+      triggerProductEnquiry(product.name, category);
+    };
+    qvOverlay.hidden = false;
+    document.body.classList.add('overflow-hidden');
+    if (qvClose) qvClose.focus();
+  }
+
+  function closeQuickView() {
+    if (!qvOverlay || qvOverlay.hidden) return;
+    qvOverlay.hidden = true;
+    document.body.classList.remove('overflow-hidden');
+  }
+
+  if (qvClose) qvClose.addEventListener('click', closeQuickView);
+  if (qvOverlay) {
+    qvOverlay.addEventListener('click', e => {
+      if (e.target === qvOverlay) closeQuickView();
+    });
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeQuickView();
+  });
+
+  // ══════════════════════════════════════════
+  // 7. OPEN CATEGORY
   // ══════════════════════════════════════════
   function openCategory(category, options = {}) {
     const data = VHL_PRODUCTS[category];
@@ -193,35 +433,34 @@
     currentCategory = category;
     isSearchActive = false;
 
-    // Reset search bar value if category explicitly chosen
-    if (searchInput && options.fromSearch !== true) {
-      searchInput.value = '';
+    if (options.fromSearch !== true) {
+      if (searchInput) searchInput.value = '';
+      if (sidebarSearchInput) sidebarSearchInput.value = '';
       if (searchClear) searchClear.style.display = 'none';
       if (searchStats) searchStats.style.display = 'none';
     }
 
-    // Update panel toolbar
+    if (bcCurrent) bcCurrent.textContent = category;
+    if (mobileCatLabel) mobileCatLabel.textContent = `Category: ${category}`;
+    if (sidebarEl) sidebarEl.classList.remove('is-open');
+    if (mobileCatToggle) mobileCatToggle.setAttribute('aria-expanded', 'false');
     panelTitle.textContent = category;
-    panelDesc.textContent  = data.description;
-    panelCount.textContent = data.products.length + ' Products';
-    if (pdfBtn) pdfBtn.style.display = 'inline-flex';
+    panelDesc.textContent = data.description;
+    panelCount.textContent = `${data.products.length} Products`;
 
-    // Render product item cards
-    cardsGrid.innerHTML = data.products.map((p, i) => renderProductCard(p, i, category)).join('');
-    revealCatalogCards(cardsGrid, '.prod-item-card');
+    buildSidebar(category);
 
-    // Attach enquire button handlers for individual cards
-    attachCardEnquireButtons();
+    lastRenderedItems = data.products.map(p => ({ product: p, category }));
+    cardsGrid.innerHTML = lastRenderedItems.map((item, i) => renderProductRow(item.product, i, item.category, false)).join('');
+    revealCatalogCards(cardsGrid, '.prod-row-card');
+    attachRowHandlers();
 
-    // Show panel
     panel.style.display = 'block';
     syncPanelState();
 
-    // Update tab / card selected states
     if (tabsContainer) {
       tabsContainer.querySelectorAll('.prod-tab').forEach(t => {
-        const isSame = t.getAttribute('data-category') === category;
-        t.setAttribute('aria-selected', isSame ? 'true' : 'false');
+        t.setAttribute('aria-selected', t.getAttribute('data-category') === category ? 'true' : 'false');
       });
     }
     if (catCardsGrid) {
@@ -230,141 +469,45 @@
       });
     }
 
-    // Scroll panel into view smoothly
     if (options.scroll !== false) {
       setTimeout(() => {
         const rect = panel.getBoundingClientRect();
-        const top  = window.pageYOffset + rect.top - 85;
+        const top = window.pageYOffset + rect.top - 78;
         window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
       }, 60);
     }
   }
 
   // ══════════════════════════════════════════
-  // 4. CARD HTML BUILDER
+  // 8. ENQUIRE DISPATCHER
   // ══════════════════════════════════════════
-  function renderProductVisual(p, index, catName) {
-    const productToken = `${catName}-${p.name}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
-    const gradientId = `product-pack-${index}-${productToken}`;
-    const palette = [
-      ['#1d4ed8', '#60a5fa', '#dbeafe'],
-      ['#0f766e', '#34d399', '#d1fae5'],
-      ['#b45309', '#fbbf24', '#fef3c7'],
-      ['#6d28d9', '#a78bfa', '#ede9fe']
-    ][Array.from(productToken).reduce((sum, char) => sum + char.charCodeAt(0), 0) % 4];
-    const packageText = (p.packaging || 'Product pack').toLowerCase();
-    let packageShape;
-
-    if (packageText.includes('bag')) {
-      packageShape = `
-        <path d="M49 35h42l10 91H39l10-91Z" fill="url(#${gradientId})" stroke="${palette[0]}" stroke-width="2"/>
-        <path d="M49 35l6-11h30l6 11M43 113h54" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/>
-        <rect x="48" y="62" width="44" height="31" rx="4" fill="#fff" opacity=".94"/>
-        <text x="70" y="76" text-anchor="middle" fill="${palette[0]}" font-size="8" font-weight="800">VHL</text>
-        <path d="M56 82h28" stroke="${palette[1]}" stroke-width="2" stroke-linecap="round"/>`;
-    } else if (/bottle|carboy|can|pail|container/.test(packageText)) {
-      packageShape = `
-        <path d="M58 25h24v14l11 9v68a10 10 0 0 1-10 10H55a10 10 0 0 1-10-10V48l13-9V25Z" fill="url(#${gradientId})" stroke="${palette[0]}" stroke-width="2"/>
-        <path d="M61 25v-8h18v8M49 53h42" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="3" stroke-linecap="round"/>
-        <rect x="51" y="65" width="38" height="31" rx="4" fill="#fff" opacity=".95"/>
-        <text x="70" y="79" text-anchor="middle" fill="${palette[0]}" font-size="8" font-weight="800">VHL</text>
-        <path d="M58 85h24" stroke="${palette[1]}" stroke-width="2" stroke-linecap="round"/>`;
-    } else {
-      packageShape = `
-        <rect x="37" y="33" width="66" height="88" rx="13" fill="url(#${gradientId})" stroke="${palette[0]}" stroke-width="2"/>
-        <path d="M40 48h60M40 104h60M51 32v90M89 32v90" fill="none" stroke="rgba(255,255,255,.36)" stroke-width="3"/>
-        <path d="M48 28h44v9H48z" rx="4" fill="${palette[0]}"/>
-        <rect x="48" y="62" width="44" height="29" rx="4" fill="#fff" opacity=".95"/>
-        <text x="70" y="75" text-anchor="middle" fill="${palette[0]}" font-size="8" font-weight="800">VHL</text>
-        <path d="M56 82h28" stroke="${palette[1]}" stroke-width="2" stroke-linecap="round"/>`;
-    }
-
-    return `
-      <div class="prod-item-visual" role="img" aria-label="Packaging illustration for ${esc(p.name)}" style="--product-accent:${palette[2]}">
-        <span class="prod-visual-kicker">VHL TEXTILE CHEMICALS</span>
-        <span class="prod-visual-pack">${esc(p.packaging || 'Product pack')}</span>
-        <svg viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-          <defs><linearGradient id="${gradientId}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${palette[1]}"/><stop offset="1" stop-color="${palette[0]}"/></linearGradient></defs>
-          <ellipse cx="70" cy="130" rx="42" ry="7" fill="${palette[0]}" opacity=".12"/>
-          ${packageShape}
-        </svg>
-      </div>
-    `;
-  }
-
-  function renderProductCard(p, index, catName, showCategoryBadge = false) {
-    const catBadge = showCategoryBadge
-      ? `<span class="prod-tag prod-tag-category">${esc(catName)}</span>`
-      : '';
-
-    return `
-      <div class="prod-item-card" data-product-name="${esc(p.name)}">
-        <span class="prod-item-num">#${index + 1}</span>
-        ${renderProductVisual(p, index, catName)}
-        <div class="prod-item-name">${esc(p.name)}</div>
-        <div class="prod-item-tags">
-          <span class="prod-tag prod-tag-price">${esc(p.price)}</span>
-          <span class="prod-tag prod-tag-pack">${esc(p.packaging)}</span>
-          ${catBadge}
-        </div>
-        <p class="prod-item-desc">${esc(p.description)}</p>
-        <div class="prod-item-uses"><strong>Applications:</strong> ${esc(p.uses)}</div>
-        <div class="prod-item-footer">
-          <button type="button" class="prod-card-enquire-btn" data-product="${esc(p.name)}" data-category="${esc(catName)}" data-price="${esc(p.price)}">
-            Enquire
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </button>
-        </div>
-      </div>
-    `;
-  }
-
-  // Attach quick quote / enquire click to cards
-  function attachCardEnquireButtons() {
-    cardsGrid.querySelectorAll('.prod-card-enquire-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const pName = btn.getAttribute('data-product');
-        const pCat  = btn.getAttribute('data-category');
-        const pPrice = btn.getAttribute('data-price');
-        triggerProductEnquiry(pName, pCat, pPrice);
-      });
-    });
-  }
-
-  // ══════════════════════════════════════════
-  // 5. ENQUIRE DISPATCHER
-  // ══════════════════════════════════════════
-  function triggerProductEnquiry(productName, category, price) {
+  function triggerProductEnquiry(productName, category) {
     if (window.preselectProductCategory && category) {
       window.preselectProductCategory(category);
     }
     const messageInput = document.getElementById('message');
     if (messageInput) {
-      const priceText = price && price !== 'Price on Request' ? ` (${price})` : '';
-      messageInput.value = `Hello VHL Team, I am interested in purchasing ${productName}${priceText}. Please share the current pricing, delivery timeline, and minimum order quantity.`;
+      messageInput.value = `Hello VHL Team, I am interested in ${productName}. Please share technical specifications, availability, delivery timeline, and minimum order quantity.`;
       messageInput.focus();
     }
     const contactSection = document.getElementById('contact');
     if (contactSection) {
-      const top = window.pageYOffset + contactSection.getBoundingClientRect().top - 88;
+      const top = window.pageYOffset + contactSection.getBoundingClientRect().top - 84;
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
   }
 
-  // Category toolbar enquiry button
   if (enquireBtn) {
     enquireBtn.addEventListener('click', () => {
-      triggerProductEnquiry(currentCategory ? `${currentCategory} range` : 'Textile Chemicals', currentCategory, '');
+      triggerProductEnquiry(currentCategory ? `${currentCategory} range` : 'Textile Chemicals', currentCategory);
     });
   }
-
   if (mobileEnquireBtn && enquireBtn) {
     mobileEnquireBtn.addEventListener('click', () => enquireBtn.click());
   }
 
   // ══════════════════════════════════════════
-  // 6. BACK TO CATEGORIES
+  // 9. BACK TO ALL CATEGORIES
   // ══════════════════════════════════════════
   function showAllCategories() {
     panel.style.display = 'none';
@@ -372,17 +515,13 @@
     isSearchActive = false;
     syncPanelState();
 
-    if (tabsContainer) {
-      tabsContainer.querySelectorAll('.prod-tab').forEach(t => t.setAttribute('aria-selected', 'false'));
-    }
     if (catCardsGrid) {
       catCardsGrid.querySelectorAll('.cat-card').forEach(c => c.classList.remove('cat-active'));
     }
-    if (searchInput) {
-      searchInput.value = '';
-      if (searchClear) searchClear.style.display = 'none';
-      if (searchStats) searchStats.style.display = 'none';
-    }
+    if (searchInput) searchInput.value = '';
+    if (sidebarSearchInput) sidebarSearchInput.value = '';
+    if (searchClear) searchClear.style.display = 'none';
+    if (searchStats) searchStats.style.display = 'none';
 
     setTimeout(() => {
       const target = catCardsGrid || productsSec;
@@ -391,58 +530,59 @@
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }, 60);
   }
-
   if (backBtn) backBtn.addEventListener('click', showAllCategories);
+  if (mobileCatToggle && sidebarEl) {
+    mobileCatToggle.addEventListener('click', () => {
+      const open = sidebarEl.classList.toggle('is-open');
+      mobileCatToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
 
   // ══════════════════════════════════════════
-  // 7. LIVE PRODUCT SEARCH
+  // 10. LIVE SEARCH (Top & Sidebar synced)
   // ══════════════════════════════════════════
   function handleSearch(query) {
     const q = (query || '').trim().toLowerCase();
     if (!q) {
       if (searchClear) searchClear.style.display = 'none';
       if (searchStats) searchStats.style.display = 'none';
-      if (isSearchActive) {
-        showAllCategories();
-      }
+      if (isSearchActive) showAllCategories();
       return;
     }
 
     if (searchClear) searchClear.style.display = 'block';
     isSearchActive = true;
 
-    // Collect all matching products across all categories
+    if (searchInput && searchInput.value !== query) searchInput.value = query;
+    if (sidebarSearchInput && sidebarSearchInput.value !== query) sidebarSearchInput.value = query;
+
     const results = [];
     Object.keys(VHL_PRODUCTS).forEach(cat => {
-      const catData = VHL_PRODUCTS[cat];
-      catData.products.forEach(p => {
-        const matchName = p.name.toLowerCase().includes(q);
-        const matchCat  = cat.toLowerCase().includes(q);
-        const matchDesc = (p.description || '').toLowerCase().includes(q);
-        const matchUses = (p.uses || '').toLowerCase().includes(q);
-        const matchPrice = (p.price || '').toLowerCase().includes(q);
-        if (matchName || matchCat || matchDesc || matchUses || matchPrice) {
+      VHL_PRODUCTS[cat].products.forEach(p => {
+        const hay = `${p.name} ${cat} ${p.description || ''} ${p.uses || ''} ${p.form || ''} ${p.packaging || ''}`.toLowerCase();
+        if (hay.includes(q)) {
           results.push({ product: p, category: cat });
         }
       });
     });
 
-    // Update panel toolbar for search results
+    if (bcCurrent) bcCurrent.textContent = `Search: "${query}"`;
     panelTitle.textContent = `Search Results for "${query}"`;
-    panelDesc.textContent  = `Showing chemicals and auxiliaries matching your query across all 16 categories.`;
+    panelDesc.textContent = `Showing matching textile chemicals and auxiliaries across all ${Object.keys(VHL_PRODUCTS).length} categories.`;
     panelCount.textContent = `${results.length} Found`;
-    if (pdfBtn) pdfBtn.style.display = 'none'; // PDF only for individual category
+    buildSidebar('');
 
+    lastRenderedItems = results;
     if (results.length > 0) {
-      cardsGrid.innerHTML = results.map((r, i) => renderProductCard(r.product, i, r.category, true)).join('');
-      revealCatalogCards(cardsGrid, '.prod-item-card');
-      attachCardEnquireButtons();
+      cardsGrid.innerHTML = results.map((r, i) => renderProductRow(r.product, i, r.category, true)).join('');
+      revealCatalogCards(cardsGrid, '.prod-row-card');
+      attachRowHandlers();
     } else {
       cardsGrid.innerHTML = `
         <div class="prod-no-results">
           <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
           <h4>No products found matching "${esc(query)}"</h4>
-          <p>Please check the spelling or explore our categories below.</p>
+          <p>Please check the spelling or call us directly at <a href="tel:${PHONE_TEL}" style="color:#1d4ed8;font-weight:700;">${PHONE_DISPLAY}</a>.</p>
           <button type="button" class="btn-primary prod-reset-search-btn" id="prod-reset-search-btn">View All Categories</button>
         </div>
       `;
@@ -459,89 +599,30 @@
     syncPanelState();
   }
 
+  let debounceTimer;
   if (searchInput) {
-    let debounceTimer;
-    searchInput.addEventListener('input', (e) => {
+    searchInput.addEventListener('input', e => {
       clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(() => handleSearch(e.target.value), 220);
+      debounceTimer = setTimeout(() => handleSearch(e.target.value), 200);
     });
-
-    if (searchClear) {
-      searchClear.addEventListener('click', () => {
-        searchInput.value = '';
-        handleSearch('');
-        searchInput.focus();
-      });
-    }
   }
-
-  // ══════════════════════════════════════════
-  // 8. DOWNLOAD PDF CATALOGUE (CATEGORY SPECIFIC)
-  // ══════════════════════════════════════════
-  if (pdfBtn) {
-    pdfBtn.addEventListener('click', () => {
-      const data = VHL_PRODUCTS[currentCategory];
-      if (!data) return;
-
-      let el = document.getElementById('vhl-print-area');
-      if (el) el.remove();
-
-      const today = new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
-
-      const rows = data.products.map((p, i) => `
-        <tr>
-          <td style="text-align:center;">${i + 1}</td>
-          <td><strong>${esc(p.name)}</strong></td>
-          <td style="color:#047857;font-weight:700;white-space:nowrap;">${esc(p.price)}</td>
-          <td>${esc(p.packaging)}</td>
-          <td style="color:#333;font-size:7.5pt;">${esc(p.description)}</td>
-          <td style="color:#555;font-size:7.5pt;">${esc(p.uses)}</td>
-        </tr>
-      `).join('');
-
-      el = document.createElement('div');
-      el.id = 'vhl-print-area';
-      el.style.display = 'none';
-      el.innerHTML = `
-        <div class="vhl-print-header">
-          <svg viewBox="0 0 40 40" width="52" height="52" style="flex-shrink:0">
-            <circle cx="20" cy="20" r="18" fill="#203a5c"/>
-            <path d="M4 20a16 16 0 0 0 32 0c-6 4-14 5-22 1-4-2-7-2-10-1Z" fill="#3b82f6"/>
-            <ellipse cx="20" cy="20" rx="7" ry="18" fill="none" stroke-width="1.5" stroke="rgba(255,255,255,0.7)"/>
-            <path d="M2 20h36M6 11h28" stroke-width="1.5" stroke="rgba(255,255,255,0.7)" fill="none"/>
-          </svg>
-          <div>
-            <div class="vhl-print-company">VHL GLOBAL INDUSTRIES &nbsp;·&nbsp; Ahmedabad, Gujarat, India</div>
-            <div class="vhl-print-cat">${esc(currentCategory)} — Price &amp; Product Catalogue</div>
-          </div>
-        </div>
-        <div class="vhl-print-desc">${esc(data.description)} &nbsp;·&nbsp; <strong>${data.products.length} Products</strong> &nbsp;·&nbsp; Generated: ${today}</div>
-        <table class="vhl-print-table">
-          <thead>
-            <tr>
-              <th style="width:30px;text-align:center;">#</th>
-              <th style="width:160px;">Product Name</th>
-              <th style="width:90px;">Price (INR)</th>
-              <th style="width:110px;">Packaging</th>
-              <th>Description</th>
-              <th>Applications</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
-        <div class="vhl-print-footer">
-          <span><strong>VHL Global Industries</strong> · labanaharshad@gmail.com · +91 87585 99805</span>
-          <span>Prices and packaging subject to standard terms &amp; conditions. Contact us for bulk orders.</span>
-        </div>
-      `;
-      document.body.appendChild(el);
-      window.print();
-      setTimeout(() => el && el.remove(), 2500);
+  if (sidebarSearchInput) {
+    sidebarSearchInput.addEventListener('input', e => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => handleSearch(e.target.value), 200);
+    });
+  }
+  if (searchClear) {
+    searchClear.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      if (sidebarSearchInput) sidebarSearchInput.value = '';
+      handleSearch('');
+      if (searchInput) searchInput.focus();
     });
   }
 
   // ══════════════════════════════════════════
-  // 9. HEADER DROPDOWN & FOOTER CATEGORY LINKS
+  // 11. HEADER DROPDOWN & FOOTER LINKS
   // ══════════════════════════════════════════
   function attachNavLinks() {
     const selectors = ['.dropdown-item[data-category]', '.footer-product-link[data-category]'];
@@ -552,48 +633,33 @@
         newEl.addEventListener('click', e => {
           e.preventDefault();
           const cat = newEl.getAttribute('data-category');
-          // close mobile menu
           document.querySelector('.mobile-menu')?.classList.remove('active');
           document.body.classList.remove('overflow-hidden');
-          // scroll to products
           const sec = document.getElementById('products');
           if (sec) {
-            const top = window.pageYOffset + sec.getBoundingClientRect().top - 88;
+            const top = window.pageYOffset + sec.getBoundingClientRect().top - 84;
             window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
           }
           setTimeout(() => {
             if (cat && VHL_PRODUCTS[cat]) openCategory(cat);
-          }, 350);
+          }, 300);
         });
       });
     });
   }
 
-  // Helper escape
-  function esc(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
-
-  // Expose openCategory globally
   window.vhlOpenCategory = openCategory;
 
-  // ══════════════════════════════════════════
-  // 10. INITIALIZATION
-  // ══════════════════════════════════════════
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      buildDesktopTabs();
-      buildTrendingProducts();
-      buildCategoryCards();
-      attachNavLinks();
-    });
-  } else {
+  function init() {
     buildDesktopTabs();
     buildTrendingProducts();
     buildCategoryCards();
     attachNavLinks();
   }
 
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
