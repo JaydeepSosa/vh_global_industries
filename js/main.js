@@ -741,12 +741,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Combined passive scroll listener for scroll-top & header styling
+  // Combined passive scroll listener for scroll-top, progress bar & header styling
+  const scrollProgressBar = document.getElementById('vhl-scroll-progress');
+  function updateScrollProgress() {
+    if (!scrollProgressBar) return;
+    const doc = document.documentElement;
+    const scrollable = doc.scrollHeight - window.innerHeight;
+    const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.pageYOffset / scrollable) * 100)) : 0;
+    scrollProgressBar.style.width = `${pct.toFixed(2)}%`;
+  }
+
   window.addEventListener(
     'scroll',
     () => {
       handleHeaderScroll();
       handleScrollTopVisibility();
+      updateScrollProgress();
     },
     { passive: true }
   );
@@ -754,6 +764,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Run on initial load
   handleHeaderScroll();
   handleScrollTopVisibility();
+  updateScrollProgress();
 
   // ==========================================
   // 11. SCROLL-TRIGGERED ANIMATIONS
