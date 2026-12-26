@@ -516,7 +516,7 @@ p {
   position: sticky;
   top: 0;
   z-index: 50;
-  height: 64px;
+  height: 72px;
   border-bottom: 1px solid var(--border);
   background-color: oklch(100% 0 0 / 0.95);
   backdrop-filter: blur(8px);
@@ -527,7 +527,7 @@ p {
 }
 
 .site-header.scrolled {
-  height: 58px;
+  height: 62px;
   box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
   background-color: oklch(100% 0 0 / 0.98);
   border-color: rgba(203,213,225,0.75);
@@ -537,6 +537,7 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   height: 100%;
 }
 
@@ -552,21 +553,42 @@ p {
 
 .logo-image {
   display: block;
-  width: 214px;
-  height: auto;
-  max-height: 48px;
+  width: auto;
+  height: 52px;
+  max-height: 52px;
+  max-width: 100%;
   object-fit: contain;
   flex-shrink: 0;
-  transition: max-height 0.25s ease, width 0.25s ease;
+  transition: height 0.25s ease, max-height 0.25s ease;
 }
 .site-header.scrolled .logo-image {
-  width: 196px;
-  max-height: 44px;
+  height: 46px;
+  max-height: 46px;
+}
+@media (max-width: 1120px) {
+  .logo-image {
+    height: 46px;
+    max-height: 46px;
+  }
 }
 @media (max-width: 600px) {
   .logo-image {
-    width: 152px;
+    height: 36px;
     max-height: 36px;
+  }
+  .site-header.scrolled .logo-image {
+    height: 34px;
+    max-height: 34px;
+  }
+}
+@media (max-width: 380px) {
+  .logo-image {
+    height: 31px;
+    max-height: 31px;
+  }
+  .site-header.scrolled .logo-image {
+    height: 30px;
+    max-height: 30px;
   }
 }
 
@@ -754,6 +776,21 @@ p {
   color: var(--navy);
 }
 
+.dropdown-group-label {
+  padding: 6px 16px 4px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-green);
+}
+
+.dropdown-divider {
+  height: 1px;
+  background-color: var(--border);
+  margin: 6px 12px;
+}
+
 /* Header Contact & CTA */
 .header-contact {
   display: none;
@@ -922,9 +959,21 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 16px 20px;
   border-bottom: 1px solid var(--border);
-  height: 64px;
+  height: 72px;
+}
+
+.mobile-menu-header .logo-link {
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.mobile-menu-header .logo-image {
+  height: auto;
+  max-height: 38px;
+  max-width: 100%;
 }
 
 .mobile-menu-close {
@@ -1753,8 +1802,23 @@ p {
 
 @media (min-width: 768px) {
   .industries-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
+}
+
+@media (min-width: 1024px) {
+  .industries-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+}
+
+.divisions-sub {
+  margin-top: 10px;
+  font-size: 0.9375rem;
+  color: var(--muted-foreground);
+  max-width: 680px;
+  line-height: 1.55;
 }
 
 .industry-card {
@@ -1794,14 +1858,29 @@ p {
   transform: scale(1.05);
 }
 
-.industry-card-name {
+.industry-card-body {
   border-top: 3px solid var(--brand-green);
-  padding: 10px 14px;
-  font-size: 0.8125rem;
+  padding: 12px 14px 14px;
+  background-color: var(--card);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.industry-card-name {
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--navy);
-  background-color: var(--card);
   line-height: 1.25;
+  margin: 0;
+}
+
+.industry-card-sub {
+  font-size: 0.775rem;
+  color: var(--muted-foreground);
+  line-height: 1.4;
+  margin: 0;
 }
 
 @media (min-width: 480px) {
@@ -2223,19 +2302,30 @@ p {
   flex-direction: column;
 }
 
-.footer-brand .logo-image {
-  width: 238px;
-  max-height: 56px;
+.footer-brand .logo-image,
+.footer-brand .footer-logo-image {
+  width: 220px;
+  height: auto;
+  max-height: none;
+  max-width: 100%;
 }
 
 .footer-brand .logo-link {
   align-self: flex-start;
   width: fit-content;
+  max-width: 100%;
   padding: 0;
   background: transparent;
   border: none;
   border-radius: 0;
   box-shadow: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.footer-brand .logo-link:hover,
+.footer-brand .logo-link:focus-visible {
+  opacity: 0.92;
+  transform: translateY(-1px);
 }
 
 .footer-brand .logo-title,

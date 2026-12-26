@@ -384,6 +384,53 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', handleProductNavigation);
   });
 
+  // 8 Chemical Divisions links/cards -> smooth scroll to contact and pre-select division
+  document.querySelectorAll('[data-division]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      const division = el.getAttribute('data-division');
+      closeMobileMenu();
+      closeProductsDropdown();
+
+      if (productSelect && division) {
+        productSelect.value = division;
+        productSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      const contactSection = document.getElementById('contact');
+      if (contactSection) {
+        smoothScrollTo(contactSection);
+        if (history.pushState) {
+          history.pushState(null, '', '#contact');
+        }
+      }
+    });
+  });
+
+  // Textile Chemicals division card -> open Textile Chemicals catalogue
+  document.querySelectorAll('[data-division-cat]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+      closeProductsDropdown();
+      const cat = el.getAttribute('data-division-cat');
+      const productsSection = document.getElementById('products');
+      if (productsSection) {
+        smoothScrollTo(productsSection);
+        if (history.pushState) {
+          history.pushState(null, '', '#products');
+        }
+      }
+      setTimeout(() => {
+        if (cat && typeof window.VHLOpenCategory === 'function') {
+          window.VHLOpenCategory(cat);
+        } else {
+          const trigger = document.querySelector(`.cat-card[data-category="${cat}"]`);
+          if (trigger) trigger.click();
+        }
+      }, 320);
+    });
+  });
+
   // ==========================================
   // 6. ACTIVE NAV HIGHLIGHTING
   // ==========================================
